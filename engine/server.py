@@ -111,6 +111,23 @@ def api_retrieve(req: RetrieveRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.post("/v2/generate", response_model=EnhancedGenerateResponse)
+def v2_generate(req: GenerateRequest):
+    """Enhanced preset retrieval with explainable scoring and prompt parsing."""
+    try:
+        engine = _get_retrieval_engine()
+        result = engine.query(req.prompt, top_k=req.top_k)
+        return EnhancedGenerateResponse(**result)
+    except FileNotFoundError:
+        raise HTTPException(
+            status_code=503,
+            detail="Unified knowledge database not found. Run build_unified_knowledge first.",
+        )
+    except Exception as e:
+        logger.exception("Unexpected error in /v2/generate")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 # ── Enhanced v2 endpoint ──────────────────────────────────────────────────────
 
 _retrieval_engine = None
@@ -125,43 +142,29 @@ def _get_retrieval_engine():
     return _retrieval_engine
 
 
-@app.post("/v2/generate", response_model=EnhancedGenerateResponse)
-def generate_v2(req: GenerateRequest):
-    """Enhanced preset retrieval with explainable 8-dimensional scoring."""
-    try:
-        engine = _get_retrieval_engine()
-        raw = engine.query(req.prompt, top_k=req.top_k)
+@app.post("/apply_preset", response_model=dict)
+def apply_preset(preset: dict):
+    """Receive preset from web UI for Max application.
+    
+    This endpoint allows the web UI to send preset data that can be
+    picked up by the Max patch for application.
+    """
+    # Store the preset in a global variable that Max can access
+    global _pending_preset
+    _pending_preset = preset
+    logger.info(f"Preset received for application: {preset.get('preset_name', 'unknown')}")
+    return {"status": "received", "preset": preset.get("preset_name", "unknown")}
 
-        query_model = ParsedPromptModel(**raw["query"])
-        results = [
-            EnhancedResult(
-                rank=r["rank"],
-                preset_id=r["preset_id"],
-                preset_name=r["preset_name"],
-                family=r["family"],
-                genre=r["genre"],
-                style_cluster=r["style_cluster"],
-                tags=r["tags"],
-                score=r["score"],
-                breakdown=ScoreBreakdownModel(**r["breakdown"]),
-                device_chain=r["device_chain"],
-                attributes=r["attributes"],
-                parameters=r["parameters"],
-            )
-            for r in raw["results"]
-        ]
-        metadata = EnhancedMetadata(**raw["metadata"])
 
-        return EnhancedGenerateResponse(
-            query=query_model,
-            results=results,
-            metadata=metadata,
-        )
-    except FileNotFoundError:
-        raise HTTPException(
-            status_code=503,
-            detail="Unified knowledge database not found. Run build_unified_knowledge first.",
-        )
-    except Exception as e:
-        logger.exception("Unexpected error in /v2/generate")
-        raise HTTPException(status_code=500, detail=str(e))
+_pending_preset = None
+
+
+@app.get("/pending_preset")
+def get_pending_preset():
+    """Allow Max patch to poll for pending presets from web UI."""
+    global _pending_preset
+    if _pending_preset:
+        preset = _pending_preset
+        _pending_preset = None  # Clear after retrieval
+        return {"preset": preset}
+    return {"preset": None}

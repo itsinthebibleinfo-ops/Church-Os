@@ -291,12 +291,18 @@
       margin-top: 5px; 
       overflow: hidden;
     }
-    .bar-fill {
-      height: 100%;
-      border-radius: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      transition: width .6s ease;
+    .apply-btn {
+      background: linear-gradient(135deg, #00e5ff, #7c3aed);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s;
     }
+    .apply-btn:hover { opacity: 0.8; }
 
     .attrs {
       display: flex;
@@ -432,6 +438,25 @@
     }
   }
 
+  async function applyPreset(preset) {
+    try {
+      const res = await fetch('/apply_preset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(preset)
+      });
+
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+
+      const data = await res.json();
+      alert(`Preset "${data.preset}" sent to Max for Live. Click CHECK then APPLY in the Max patch.`);
+    } catch (e) {
+      alert('Error sending preset to Max: ' + e.message);
+    }
+  }
+
   function renderV2(data, el) {
     const results = data.results || [];
     const meta = data.metadata || {};
@@ -494,7 +519,10 @@
               </div>
             </div>
           </div>
-          <div class="score-pill">${(r.score || 0).toFixed(1)} pts</div>
+          <div style="display:flex;gap:8px;">
+            <button class="apply-btn" onclick="applyPreset(${JSON.stringify(r).replace(/"/g, '&quot;')})">Apply</button>
+            <div class="score-pill">${(r.score || 0).toFixed(1)} pts</div>
+          </div>
         </div>
         ${chain ? `<div class="device-chain">${chain}</div>` : ''}
         ${attrs ? `<div class="attrs">${attrs}</div>` : ''}

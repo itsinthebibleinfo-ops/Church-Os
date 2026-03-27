@@ -195,6 +195,6 @@ class TestBackwardCompatibility:
         assert "results" in resp.json()
 
     def test_health_check(self, client):
-        resp = client.get("/")
+        resp = client.get("/health")
         assert resp.status_code == 200
         assert resp.json()["status"] == "ok"

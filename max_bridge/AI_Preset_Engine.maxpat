@@ -1,379 +1,761 @@
 {
-	"patcher" : 	{
+	"patcher" :
+	{
 		"fileversion" : 1,
-		"appversion" : 		{
-			"major" : 8,
-			"minor" : 6,
-			"revision" : 4,
+		"appversion" :
+		{
+			"major" : 9,
+			"minor" : 0,
+			"revision" : 10,
 			"architecture" : "x64",
 			"modernui" : 1
 		},
 		"classnamespace" : "box",
-		"rect" : [ 100.0, 100.0, 650.0, 650.0 ],
+		"rect" : [ 80, 80, 1050, 920 ],
 		"bglocked" : 0,
-		"openinpresentation" : 1,
+		"openinpresentation" : 0,
 		"default_fontsize" : 12.0,
 		"default_fontface" : 0,
 		"default_fontname" : "Arial",
-		"gridonopen" : 1,
 		"gridsize" : [ 15.0, 15.0 ],
 		"gridsnaponopen" : 1,
 		"objectsnaponopen" : 1,
 		"statusbarvisible" : 2,
 		"toolbarvisible" : 1,
-		"lefttoolbarpinned" : 0,
-		"toptoolbarpinned" : 0,
-		"righttoolbarpinned" : 0,
-		"bottomtoolbarpinned" : 0,
-		"toolbars_unpinned_last_save" : 0,
-		"tallnewobj" : 0,
-		"boxanimatetime" : 200,
-		"enablehscroll" : 1,
-		"enablevscroll" : 1,
-		"devicewidth" : 400.0,
-		"description" : "AI Sound Design Engine - prompt to preset retrieval and application",
-		"digest" : "",
-		"tags" : "",
-		"style" : "",
-		"subpatcher_template" : "",
-		"assistshowspatchername" : 0,
+		"description" : "AI Preset Engine v3.0",
+		"tags" : "ai preset",
 		"boxes" : [
+
 			{
-				"box" : 				{
-					"comment" : "Emits bang when device is fully loaded in Live",
-					"id" : "obj-1",
-					"maxclass" : "newobj",
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "AI PRESET ENGINE v3.0 - Hybrid Parameter Controller",
+					"patching_rect" : [ 30.0, 12.0, 560.0, 23.0 ],
+					"fontface" : 1,
+					"fontsize" : 15.0,
 					"numinlets" : 1,
+					"id" : "obj-title",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "JS resolves device paths + param names -> outlet 0 -> native [live.object] moves knobs",
+					"patching_rect" : [ 30.0, 36.0, 700.0, 20.0 ],
+					"numinlets" : 1,
+					"textcolor" : [ 0.5, 0.5, 0.5, 1.0 ],
+					"id" : "obj-subtitle",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "panel",
+					"patching_rect" : [ 30.0, 58.0, 700.0, 4.0 ],
+					"numinlets" : 1,
+					"id" : "obj-sep0",
+					"numoutlets" : 0,
+					"mode" : 0,
+					"bgcolor" : [ 0.5, 0.5, 0.5, 0.3 ]
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "live.thisdevice",
+					"patching_rect" : [ 30.0, 70.0, 120.0, 20.0 ],
+					"numinlets" : 0,
+					"id" : "obj-thisdevice",
 					"numoutlets" : 1,
-					"outlettype" : [ "" ],
-					"patching_rect" : [ 400.0, 15.0, 120.0, 22.0 ],
-					"text" : "live.thisdevice"
+					"outlettype" : [ "" ]
 				}
 			},
+
 			{
-				"box" : 				{
-					"comment" : "JS bridge: 0=status, 1=result data, 2=score breakdown",
-					"id" : "obj-2",
-					"maxclass" : "newobj",
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "<- Bangs when device is ready in Ableton (required for JS path resolution)",
+					"patching_rect" : [ 160.0, 70.0, 500.0, 20.0 ],
 					"numinlets" : 1,
-					"numoutlets" : 3,
-					"outlettype" : [ "", "", "" ],
-					"patching_rect" : [ 140.0, 195.0, 200.0, 22.0 ],
-					"text" : "js retrieve_and_apply.js"
+					"id" : "obj-c-thisdevice",
+					"numoutlets" : 0
 				}
 			},
+
 			{
-				"box" : 				{
-					"id" : "obj-3",
+				"box" :
+				{
+					"maxclass" : "newobj",
+					"text" : "js retrieve_and_apply.js",
+					"patching_rect" : [ 30.0, 105.0, 240.0, 22.0 ],
+					"outlettype" : [ "", "" ],
+					"numinlets" : 1,
+					"id" : "obj-js",
+					"numoutlets" : 2,
+					"saved_object_attributes" :
+					{
+						"filename" : "retrieve_and_apply.js",
+						"parameter_enable" : 0
+					}
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "<- JS brain: device discovery, param mapping, value clamping (2 outlets)",
+					"patching_rect" : [ 285.0, 107.0, 450.0, 20.0 ],
+					"numinlets" : 1,
+					"id" : "obj-c-js",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "newobj",
+					"text" : "print DEBUG:",
+					"patching_rect" : [ 570.0, 105.0, 100.0, 22.0 ],
+					"numinlets" : 1,
+					"id" : "obj-print-debug",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "newobj",
+					"text" : "route path set done error",
+					"patching_rect" : [ 30.0, 145.0, 225.0, 22.0 ],
+					"outlettype" : [ "", "", "", "", "" ],
+					"numinlets" : 1,
+					"id" : "obj-route",
+					"numoutlets" : 5
+				}
+			},
+
+
+
+
+
+			{
+				"box" :
+				{
+					"maxclass" : "newobj",
+					"text" : "prepend path",
+					"patching_rect" : [ 30.0, 185.0, 95.0, 22.0 ],
+					"outlettype" : [ "" ],
+					"numinlets" : 1,
+					"id" : "obj-prepend-path",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "newobj",
+					"text" : "prepend set",
+					"patching_rect" : [ 145.0, 185.0, 85.0, 22.0 ],
+					"outlettype" : [ "" ],
+					"numinlets" : 1,
+					"id" : "obj-prepend-set",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "newobj",
+					"text" : "print STATUS:",
+					"patching_rect" : [ 250.0, 185.0, 105.0, 22.0 ],
+					"numinlets" : 1,
+					"id" : "obj-print-status",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "newobj",
+					"text" : "print ERROR:",
+					"patching_rect" : [ 370.0, 185.0, 100.0, 22.0 ],
+					"numinlets" : 1,
+					"id" : "obj-print-error",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "live.object",
+					"patching_rect" : [ 30.0, 225.0, 200.0, 20.0 ],
+					"numinlets" : 1,
+					"id" : "obj-live-object",
+					"numoutlets" : 1,
+					"outlettype" : [ "" ]
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "<- NATIVE live.object - THIS ACTUALLY MOVES THE KNOBS",
+					"patching_rect" : [ 240.0, 225.0, 500.0, 20.0 ],
+					"fontface" : 1,
+					"numinlets" : 1,
+					"textcolor" : [ 0.15, 0.65, 0.15, 1.0 ],
+					"id" : "obj-c-live",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "newobj",
+					"text" : "print LIVE.OBJ:",
+					"patching_rect" : [ 30.0, 258.0, 115.0, 22.0 ],
+					"numinlets" : 1,
+					"id" : "obj-print-liveobj",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "panel",
+					"patching_rect" : [ 30.0, 292.0, 700.0, 4.0 ],
+					"numinlets" : 1,
+					"id" : "obj-sep1",
+					"numoutlets" : 0,
+					"mode" : 0,
+					"bgcolor" : [ 0.5, 0.5, 0.5, 0.3 ]
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "TEST & DEBUG CONTROLS (click in locked mode)",
+					"patching_rect" : [ 30.0, 300.0, 500.0, 21.0 ],
+					"fontface" : 1,
+					"fontsize" : 13.0,
+					"numinlets" : 1,
+					"id" : "obj-label-tests",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "button",
+					"patching_rect" : [ 30.0, 332.0, 24.0, 24.0 ],
+					"outlettype" : [ "bang" ],
+					"numinlets" : 1,
+					"parameter_enable" : 0,
+					"id" : "obj-btn-bang",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "<- List all devices on this track (check Max Console)",
+					"patching_rect" : [ 62.0, 334.0, 380.0, 20.0 ],
+					"numinlets" : 1,
+					"id" : "obj-c-bang",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "message",
+					"text" : "dump Wavetable",
+					"patching_rect" : [ 30.0, 368.0, 125.0, 22.0 ],
+					"outlettype" : [ "" ],
+					"numinlets" : 2,
+					"id" : "obj-msg-dump",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "message",
+					"text" : "test",
+					"patching_rect" : [ 30.0, 402.0, 40.0, 22.0 ],
+					"outlettype" : [ "" ],
+					"numinlets" : 2,
+					"id" : "obj-msg-test",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "<- PROOF OF LIFE - click, watch knobs. If a knob moves, the system works.",
+					"patching_rect" : [ 80.0, 404.0, 600.0, 20.0 ],
+					"fontface" : 1,
+					"numinlets" : 1,
+					"textcolor" : [ 0.85, 0.15, 0.15, 1.0 ],
+					"id" : "obj-c-test",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "message",
+					"text" : "test Filter 1 Freq 8000",
+					"patching_rect" : [ 30.0, 436.0, 195.0, 22.0 ],
+					"outlettype" : [ "" ],
+					"numinlets" : 2,
+					"id" : "obj-msg-test-specific",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "message",
+					"text" : "discover Wavetable",
+					"patching_rect" : [ 30.0, 470.0, 148.0, 22.0 ],
+					"outlettype" : [ "" ],
+					"numinlets" : 2,
+					"id" : "obj-msg-discover",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "panel",
+					"patching_rect" : [ 30.0, 506.0, 700.0, 4.0 ],
+					"numinlets" : 1,
+					"id" : "obj-sep2",
+					"numoutlets" : 0,
+					"mode" : 0,
+					"bgcolor" : [ 0.5, 0.5, 0.5, 0.3 ]
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "HTTP PIPELINE - FastAPI Backend (Render)",
+					"patching_rect" : [ 30.0, 514.0, 500.0, 21.0 ],
+					"fontface" : 1,
+					"fontsize" : 13.0,
+					"numinlets" : 1,
+					"id" : "obj-label-http",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "newobj",
+					"text" : "loadbang",
+					"patching_rect" : [ 570.0, 540.0, 70.0, 22.0 ],
+					"outlettype" : [ "bang" ],
+					"numinlets" : 1,
+					"id" : "obj-loadbang",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "message",
+					"text" : "method post",
+					"patching_rect" : [ 570.0, 572.0, 90.0, 22.0 ],
+					"outlettype" : [ "" ],
+					"numinlets" : 2,
+					"id" : "obj-method-post",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "message",
+					"text" : "type application/json",
+					"patching_rect" : [ 672.0, 572.0, 155.0, 22.0 ],
+					"outlettype" : [ "" ],
+					"numinlets" : 2,
+					"id" : "obj-content-type",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "Prompt:",
+					"patching_rect" : [ 30.0, 543.0, 55.0, 20.0 ],
+					"fontface" : 1,
+					"numinlets" : 1,
+					"id" : "obj-prompt-label",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
 					"maxclass" : "textedit",
-					"numinlets" : 1,
-					"numoutlets" : 4,
+					"text" : "warm ambient pad",
+					"patching_rect" : [ 90.0, 540.0, 330.0, 24.0 ],
 					"outlettype" : [ "", "int", "", "" ],
-					"patching_rect" : [ 20.0, 60.0, 300.0, 24.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 5.0, 32.0, 290.0, 24.0 ],
-					"text" : "warm airy neo soul pad"
-				}
-			},
-			{
-				"box" : 				{
-					"id" : "obj-4",
-					"maxclass" : "textbutton",
 					"numinlets" : 1,
-					"numoutlets" : 3,
-					"outlettype" : [ "", "", "int" ],
 					"parameter_enable" : 0,
-					"patching_rect" : [ 340.0, 60.0, 80.0, 24.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 300.0, 32.0, 70.0, 24.0 ],
-					"text" : "Generate"
+					"id" : "obj-prompt-input",
+					"numoutlets" : 4
 				}
 			},
+
 			{
-				"box" : 				{
-					"id" : "obj-5",
-					"maxclass" : "textbutton",
+				"box" :
+				{
+					"maxclass" : "button",
+					"patching_rect" : [ 435.0, 540.0, 24.0, 24.0 ],
+					"outlettype" : [ "bang" ],
 					"numinlets" : 1,
-					"numoutlets" : 3,
-					"outlettype" : [ "", "", "int" ],
 					"parameter_enable" : 0,
-					"patching_rect" : [ 440.0, 60.0, 80.0, 24.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 300.0, 60.0, 70.0, 24.0 ],
-					"text" : "Apply"
+					"id" : "obj-send-btn",
+					"numoutlets" : 1
 				}
 			},
+
 			{
-				"box" : 				{
-					"id" : "obj-6",
+				"box" :
+				{
+					"maxclass" : "button",
+					"patching_rect" : [ 465.0, 540.0, 24.0, 24.0 ],
+					"outlettype" : [ "bang" ],
+					"numinlets" : 1,
+					"parameter_enable" : 0,
+					"id" : "obj-apply-btn",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "SEND",
+					"patching_rect" : [ 468.0, 542.0, 50.0, 20.0 ],
+					"fontface" : 1,
+					"numinlets" : 1,
+					"id" : "obj-c-send",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "button",
+					"patching_rect" : [ 495.0, 540.0, 24.0, 24.0 ],
+					"outlettype" : [ "bang" ],
+					"numinlets" : 1,
+					"parameter_enable" : 0,
+					"id" : "obj-check-btn",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "CHECK",
+					"patching_rect" : [ 528.0, 542.0, 50.0, 20.0 ],
+					"fontface" : 1,
+					"numinlets" : 1,
+					"id" : "obj-c-check",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
 					"maxclass" : "newobj",
+					"text" : "t b b",
+					"patching_rect" : [ 435.0, 572.0, 40.0, 22.0 ],
+					"outlettype" : [ "bang", "bang" ],
 					"numinlets" : 1,
-					"numoutlets" : 1,
-					"outlettype" : [ "" ],
-					"patching_rect" : [ 20.0, 130.0, 130.0, 22.0 ],
-					"text" : "prepend generate"
+					"id" : "obj-trigger",
+					"numoutlets" : 2
 				}
 			},
+
 			{
-				"box" : 				{
-					"id" : "obj-7",
-					"maxclass" : "message",
-					"numinlets" : 2,
-					"numoutlets" : 1,
-					"outlettype" : [ "" ],
-					"patching_rect" : [ 440.0, 130.0, 50.0, 22.0 ],
-					"text" : "apply"
-				}
-			},
-			{
-				"box" : 				{
-					"id" : "obj-8",
-					"maxclass" : "message",
-					"numinlets" : 2,
-					"numoutlets" : 1,
-					"outlettype" : [ "" ],
-					"patching_rect" : [ 70.0, 255.0, 310.0, 22.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 55.0, 92.0, 315.0, 22.0 ]
-				}
-			},
-			{
-				"box" : 				{
-					"id" : "obj-9",
+				"box" :
+				{
 					"maxclass" : "newobj",
-					"numinlets" : 1,
-					"numoutlets" : 6,
-					"outlettype" : [ "", "", "", "", "", "" ],
-					"patching_rect" : [ 200.0, 310.0, 380.0, 22.0 ],
-					"text" : "route preset_name family style_cluster device_chain score"
-				}
-			},
-			{
-				"box" : 				{
-					"id" : "obj-10",
-					"maxclass" : "message",
-					"numinlets" : 2,
-					"numoutlets" : 1,
+					"text" : "sprintf symout {\"prompt\":\"%s\",\"top_k\":3}",
+					"patching_rect" : [ 90.0, 572.0, 310.0, 22.0 ],
 					"outlettype" : [ "" ],
-					"patching_rect" : [ 70.0, 370.0, 220.0, 22.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 55.0, 118.0, 315.0, 22.0 ]
+					"numinlets" : 1,
+					"id" : "obj-sprintf",
+					"numoutlets" : 1
 				}
 			},
+
 			{
-				"box" : 				{
-					"id" : "obj-11",
+				"box" :
+				{
 					"maxclass" : "message",
-					"numinlets" : 2,
-					"numoutlets" : 1,
+					"text" : "apply",
+					"patching_rect" : [ 465.0, 572.0, 50.0, 22.0 ],
 					"outlettype" : [ "" ],
-					"patching_rect" : [ 70.0, 400.0, 220.0, 22.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 55.0, 143.0, 315.0, 22.0 ]
+					"numinlets" : 2,
+					"id" : "obj-msg-apply",
+					"numoutlets" : 1
 				}
 			},
+
 			{
-				"box" : 				{
-					"id" : "obj-12",
+				"box" :
+				{
+					"maxclass" : "newobj",
+					"text" : "prepend body",
+					"patching_rect" : [ 90.0, 620.0, 105.0, 22.0 ],
+					"outlettype" : [ "" ],
+					"numinlets" : 1,
+					"id" : "obj-prepend-body",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "newobj",
+					"text" : "maxurl https://ai-preset-engine.onrender.com/v2/generate",
+					"patching_rect" : [ 30.0, 656.0, 430.0, 22.0 ],
+					"outlettype" : [ "" ],
+					"numinlets" : 1,
+					"id" : "obj-maxurl",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "newobj",
+					"text" : "dict ai_response",
+					"patching_rect" : [ 30.0, 690.0, 125.0, 22.0 ],
+					"outlettype" : [ "dictionary", "", "", "", "" ],
+					"numinlets" : 2,
+					"id" : "obj-response-dict",
+					"numoutlets" : 5,
+					"saved_object_attributes" :
+					{
+						"embed" : 0,
+						"legacy" : 1,
+						"parameter_enable" : 0,
+						"parameter_mappable" : 0
+					}
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "newobj",
+					"text" : "maxurl http://127.0.0.1:8000/pending_preset",
+					"patching_rect" : [ 30.0, 656.0, 350.0, 22.0 ],
+					"outlettype" : [ "" ],
+					"numinlets" : 1,
+					"id" : "obj-maxurl-local",
+					"numoutlets" : 1
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "<- maxurl for local server (web UI integration)",
+					"patching_rect" : [ 390.0, 658.0, 400.0, 20.0 ],
+					"fontface" : 1,
+					"numinlets" : 1,
+					"textcolor" : [ 0.85, 0.5, 0.0, 1.0 ],
+					"id" : "obj-c-maxurl-local",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "newobj",
+					"text" : "dict pending_preset",
+					"patching_rect" : [ 30.0, 690.0, 150.0, 22.0 ],
+					"outlettype" : [ "dictionary", "", "", "", "" ],
+					"numinlets" : 2,
+					"id" : "obj-pending-dict",
+					"numoutlets" : 5,
+					"saved_object_attributes" :
+					{
+						"embed" : 0,
+						"legacy" : 1,
+						"parameter_enable" : 0,
+						"parameter_mappable" : 0
+					}
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "Response stored here - JS unwraps results[0] automatically",
+					"patching_rect" : [ 165.0, 692.0, 420.0, 20.0 ],
+					"numinlets" : 1,
+					"id" : "obj-c-response",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "panel",
+					"patching_rect" : [ 30.0, 720.0, 700.0, 4.0 ],
+					"numinlets" : 1,
+					"id" : "obj-sep3",
+					"numoutlets" : 0,
+					"mode" : 0,
+					"bgcolor" : [ 0.5, 0.5, 0.5, 0.3 ]
+				}
+			},
+
+			{
+				"box" :
+				{
+					"maxclass" : "comment",
+					"text" : "STATUS DISPLAY",
+					"patching_rect" : [ 30.0, 728.0, 200.0, 21.0 ],
+					"fontface" : 1,
+					"fontsize" : 13.0,
+					"numinlets" : 1,
+					"id" : "obj-label-status",
+					"numoutlets" : 0
+				}
+			},
+
+			{
+				"box" :
+				{
 					"maxclass" : "message",
-					"numinlets" : 2,
-					"numoutlets" : 1,
+					"text" : "Ready",
+					"patching_rect" : [ 30.0, 755.0, 200.0, 22.0 ],
 					"outlettype" : [ "" ],
-					"patching_rect" : [ 70.0, 430.0, 220.0, 22.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 55.0, 168.0, 315.0, 22.0 ]
+					"numinlets" : 2,
+					"id" : "obj-status-msg",
+					"numoutlets" : 1
 				}
 			},
+
 			{
-				"box" : 				{
-					"id" : "obj-13",
+				"box" :
+				{
 					"maxclass" : "message",
-					"numinlets" : 2,
-					"numoutlets" : 1,
+					"text" : "No errors",
+					"patching_rect" : [ 250.0, 755.0, 200.0, 22.0 ],
 					"outlettype" : [ "" ],
-					"patching_rect" : [ 70.0, 460.0, 220.0, 22.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 55.0, 193.0, 315.0, 22.0 ]
-				}
-			},
-			{
-				"box" : 				{
-					"id" : "obj-14",
-					"maxclass" : "message",
 					"numinlets" : 2,
-					"numoutlets" : 1,
-					"outlettype" : [ "" ],
-					"patching_rect" : [ 70.0, 490.0, 220.0, 22.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 55.0, 218.0, 315.0, 22.0 ]
-				}
-			},
-			{
-				"box" : 				{
-					"id" : "obj-15",
-					"maxclass" : "comment",
-					"numinlets" : 1,
-					"numoutlets" : 0,
-					"patching_rect" : [ 20.0, 10.0, 200.0, 20.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 5.0, 5.0, 200.0, 22.0 ],
-					"text" : "AI Preset Engine",
-					"fontsize" : 14.0,
-					"fontface" : 1
-				}
-			},
-			{
-				"box" : 				{
-					"id" : "obj-16",
-					"maxclass" : "comment",
-					"numinlets" : 1,
-					"numoutlets" : 0,
-					"patching_rect" : [ 20.0, 255.0, 48.0, 20.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 5.0, 92.0, 48.0, 20.0 ],
-					"text" : "Status:"
-				}
-			},
-			{
-				"box" : 				{
-					"id" : "obj-17",
-					"maxclass" : "comment",
-					"numinlets" : 1,
-					"numoutlets" : 0,
-					"patching_rect" : [ 20.0, 370.0, 48.0, 20.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 5.0, 118.0, 48.0, 20.0 ],
-					"text" : "Preset:"
-				}
-			},
-			{
-				"box" : 				{
-					"id" : "obj-18",
-					"maxclass" : "comment",
-					"numinlets" : 1,
-					"numoutlets" : 0,
-					"patching_rect" : [ 20.0, 400.0, 48.0, 20.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 5.0, 143.0, 48.0, 20.0 ],
-					"text" : "Family:"
-				}
-			},
-			{
-				"box" : 				{
-					"id" : "obj-19",
-					"maxclass" : "comment",
-					"numinlets" : 1,
-					"numoutlets" : 0,
-					"patching_rect" : [ 20.0, 430.0, 48.0, 20.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 5.0, 168.0, 48.0, 20.0 ],
-					"text" : "Cluster:"
-				}
-			},
-			{
-				"box" : 				{
-					"id" : "obj-20",
-					"maxclass" : "comment",
-					"numinlets" : 1,
-					"numoutlets" : 0,
-					"patching_rect" : [ 20.0, 460.0, 48.0, 20.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 5.0, 193.0, 48.0, 20.0 ],
-					"text" : "Chain:"
-				}
-			},
-			{
-				"box" : 				{
-					"id" : "obj-21",
-					"maxclass" : "comment",
-					"numinlets" : 1,
-					"numoutlets" : 0,
-					"patching_rect" : [ 20.0, 490.0, 48.0, 20.0 ],
-					"presentation" : 1,
-					"presentation_rect" : [ 5.0, 218.0, 48.0, 20.0 ],
-					"text" : "Score:"
+					"id" : "obj-error-msg",
+					"numoutlets" : 1
 				}
 			}
+
 		],
+
 		"lines" : [
-			{
-				"patchline" : 				{
-					"source" : [ "obj-1", 0 ],
-					"destination" : [ "obj-2", 0 ]
-				}
-			},
-			{
-				"patchline" : 				{
-					"source" : [ "obj-4", 0 ],
-					"destination" : [ "obj-3", 0 ]
-				}
-			},
-			{
-				"patchline" : 				{
-					"source" : [ "obj-3", 0 ],
-					"destination" : [ "obj-6", 0 ]
-				}
-			},
-			{
-				"patchline" : 				{
-					"source" : [ "obj-6", 0 ],
-					"destination" : [ "obj-2", 0 ]
-				}
-			},
-			{
-				"patchline" : 				{
-					"source" : [ "obj-5", 0 ],
-					"destination" : [ "obj-7", 0 ]
-				}
-			},
-			{
-				"patchline" : 				{
-					"source" : [ "obj-7", 0 ],
-					"destination" : [ "obj-2", 0 ]
-				}
-			},
-			{
-				"patchline" : 				{
-					"source" : [ "obj-2", 0 ],
-					"destination" : [ "obj-8", 0 ]
-				}
-			},
-			{
-				"patchline" : 				{
-					"source" : [ "obj-2", 1 ],
-					"destination" : [ "obj-9", 0 ]
-				}
-			},
-			{
-				"patchline" : 				{
-					"source" : [ "obj-9", 0 ],
-					"destination" : [ "obj-10", 0 ]
-				}
-			},
-			{
-				"patchline" : 				{
-					"source" : [ "obj-9", 1 ],
-					"destination" : [ "obj-11", 0 ]
-				}
-			},
-			{
-				"patchline" : 				{
-					"source" : [ "obj-9", 2 ],
-					"destination" : [ "obj-12", 0 ]
-				}
-			},
-			{
-				"patchline" : 				{
-					"source" : [ "obj-9", 3 ],
-					"destination" : [ "obj-13", 0 ]
-				}
-			},
-			{
-				"patchline" : 				{
-					"source" : [ "obj-9", 4 ],
-					"destination" : [ "obj-14", 0 ]
-				}
-			}
+
+			{ "patchline" : { "source" : [ "obj-thisdevice", 0 ], "destination" : [ "obj-js", 0 ] } },
+
+			{ "patchline" : { "source" : [ "obj-js", 0 ], "destination" : [ "obj-route", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-js", 1 ], "destination" : [ "obj-print-debug", 0 ] } },
+
+			{ "patchline" : { "source" : [ "obj-route", 0 ], "destination" : [ "obj-prepend-path", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-route", 1 ], "destination" : [ "obj-prepend-set", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-route", 2 ], "destination" : [ "obj-status-msg", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-route", 3 ], "destination" : [ "obj-error-msg", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-prepend-path", 0 ], "destination" : [ "obj-live-object", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-prepend-set", 0 ], "destination" : [ "obj-live-object", 0 ] } },
+
+
+
+			{ "patchline" : { "source" : [ "obj-live-object", 0 ], "destination" : [ "obj-print-liveobj", 0 ] } },
+
+			{ "patchline" : { "source" : [ "obj-btn-bang", 0 ], "destination" : [ "obj-js", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-msg-dump", 0 ], "destination" : [ "obj-js", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-msg-test", 0 ], "destination" : [ "obj-js", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-msg-test-specific", 0 ], "destination" : [ "obj-js", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-msg-discover", 0 ], "destination" : [ "obj-js", 0 ] } },
+
+			{ "patchline" : { "source" : [ "obj-loadbang", 0 ], "destination" : [ "obj-content-type", 0 ], "order" : 0 } },
+			{ "patchline" : { "source" : [ "obj-loadbang", 0 ], "destination" : [ "obj-method-post", 0 ], "order" : 1 } },
+			{ "patchline" : { "source" : [ "obj-method-post", 0 ], "destination" : [ "obj-maxurl", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-content-type", 0 ], "destination" : [ "obj-maxurl", 0 ] } },
+
+			{ "patchline" : { "source" : [ "obj-send-btn", 0 ], "destination" : [ "obj-trigger", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-apply-btn", 0 ], "destination" : [ "obj-msg-apply", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-check-btn", 0 ], "destination" : [ "obj-maxurl-local", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-msg-apply", 0 ], "destination" : [ "obj-js", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-trigger", 1 ], "destination" : [ "obj-prompt-input", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-prompt-input", 0 ], "destination" : [ "obj-sprintf", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-sprintf", 0 ], "destination" : [ "obj-prepend-body", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-prepend-body", 0 ], "destination" : [ "obj-maxurl", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-trigger", 0 ], "destination" : [ "obj-maxurl", 0 ] } },
+
+			{ "patchline" : { "source" : [ "obj-maxurl", 0 ], "destination" : [ "obj-response-dict", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-maxurl-local", 0 ], "destination" : [ "obj-pending-dict", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-response-dict", 0 ], "destination" : [ "obj-js", 0 ] } },
+			{ "patchline" : { "source" : [ "obj-pending-dict", 0 ], "destination" : [ "obj-js", 0 ] } }
+
 		]
 	}
 }
